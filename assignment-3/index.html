@@ -114,41 +114,12 @@
 
 
 <!-- T-Shirts Section -->
+<!-- Product cards are created by products.js from products.json -->
 <section class="products-section container py-5" id="tshirts">
     <h2 class="section-heading text-center">T-SHIRTS</h2>
 
-    <div class="row g-4 mt-3">
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <a href="product.html">
-                    <img src="Images/T-shirt.webp"
-                         class="product-image" alt="Classic T-Shirt">
-                </a>
-                <h3>Classic T-Shirt</h3>
-                <p>Rs. 1,499</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <img src="Images/T-shirt1.webp" class="product-image" alt="Polo T-Shirt">
-                <h3>Polo T-Shirt</h3>
-                <p>Rs. 1,799</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <img src="Images/T-shirt2.webp" class="product-image" alt="Printed T-Shirt">
-                <h3>Printed T-Shirt</h3>
-                <p>Rs. 1,599</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
+    <div class="row g-4 mt-3" id="tshirts-grid">
+        <p class="text-center">Loading products...</p>
     </div>
 </section>
 
@@ -156,35 +127,8 @@
 <section class="products-section container py-5" id="shirts">
     <h2 class="section-heading text-center">SHIRTS</h2>
 
-    <div class="row g-4 mt-3">
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <img src="Images/Shirt2.webp" class="product-image" alt="Casual Shirt">
-                <h3>Casual Shirt</h3>
-                <p>Rs. 2,499</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <img src="Images/Shirt1.webp" class="product-image" alt="Formal Shirt">
-                <h3>Formal Shirt</h3>
-                <p>Rs. 2,799</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <img src="Images/Shirt.webp" class="product-image" alt="Blue Shirt">
-                <h3>Blue Shirt</h3>
-                <p>Rs. 2,999</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
+    <div class="row g-4 mt-3" id="shirts-grid">
+        <p class="text-center">Loading products...</p>
     </div>
 </section>
 
@@ -192,26 +136,8 @@
 <section class="products-section container py-5" id="footwear">
     <h2 class="section-heading text-center">FOOTWEAR</h2>
 
-    <div class="row g-4 mt-3">
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-            <img src="Images/Sneaker.webp" class="product-image" alt="Casual Sneakers">
-                <h3>Casual Sneakers</h3>
-                <p>Rs. 4,499</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <article class="product-card">
-                <img src="Images/Sneaker1.webp" class="product-image" alt="Low Top Sneakers">
-                <h3>Low Top Sneakers</h3>
-                <p>Rs. 4,999</p>
-                <button class="add-cart-btn">Add to Cart</button>
-            </article>
-        </div>
-
+    <div class="row g-4 mt-3" id="footwear-grid">
+        <p class="text-center">Loading products...</p>
     </div>
 </section>
 
@@ -249,6 +175,9 @@
         </div>
     </div>
 </footer>
+
+<!-- JavaScript: loads products from products.json -->
+<script src="products.js"></script>
 
 </body>
 </html>
