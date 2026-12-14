@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "name": "Classic T-Shirt",
+        "price": 1499,
+        "image": "Images/T-shirt.webp",
+        "category": "tshirts"
+    },
+    {
+        "id": 2,
+        "name": "Polo T-Shirt",
+        "price": 1799,
+        "image": "Images/T-shirt1.webp",
+        "category": "tshirts"
+    },
+    {
+        "id": 3,
+        "name": "Printed T-Shirt",
+        "price": 1599,
+        "image": "Images/T-shirt2.webp",
+        "category": "tshirts"
+    },
+    {
+        "id": 4,
+        "name": "Casual Shirt",
+        "price": 2499,
+        "image": "Images/Shirt2.webp",
+        "category": "shirts"
+    },
+    {
+        "id": 5,
+        "name": "Formal Shirt",
+        "price": 2799,
+        "image": "Images/Shirt1.webp",
+        "category": "shirts"
+    },
+    {
+        "id": 6,
+        "name": "Blue Shirt",
+        "price": 2999,
+        "image": "Images/Shirt.webp",
+        "category": "shirts"
+    },
+    {
+        "id": 7,
+        "name": "Casual Sneakers",
+        "price": 4499,
+        "image": "Images/Sneaker.webp",
+        "category": "footwear"
+    },
+    {
+        "id": 8,
+        "name": "Low Top Sneakers",
+        "price": 4999,
+        "image": "Images/Sneaker1.webp",
+        "category": "footwear"
+    }
+]
