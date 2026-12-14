@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | COUGAR</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar text-center">
+        Free Shipping on Selected Orders
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="index.html">
+                    COUGAR
+                </a>
+
+                <a class="cart-link" href="cart.html" aria-label="Shopping cart">
+                    🛒 BAG (<span id="cart-count">0</span>)
+                </a>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Section -->
+    <main class="container checkout-page">
+
+        <h1 class="cart-page-heading">CHECKOUT</h1>
+
+        <!-- Shown after a successful order -->
+        <p class="success-message" id="success-message" hidden></p>
+
+        <!-- novalidate: turns off the browser's own popups so our JavaScript regex checks run -->
+        <form class="checkout-form" id="checkout-form" novalidate>
+
+            <div class="form-field">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Muhammad Ali">
+                <small class="error-message" id="name-error"></small>
+            </div>
+
+            <div class="form-field">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="name@example.com">
+                <small class="error-message" id="email-error"></small>
+            </div>
+
+            <div class="form-field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="0300-1234567">
+                <small class="error-message" id="phone-error"></small>
+            </div>
+
+            <div class="form-field">
+                <label for="address">Address</label>
+                <textarea id="address" rows="3" placeholder="House no, street, area, city"></textarea>
+                <small class="error-message" id="address-error"></small>
+            </div>
+
+            <button type="submit" class="add-cart-btn checkout-submit-btn">
+                PLACE ORDER
+            </button>
+
+            <a href="cart.html" class="back-to-shop mt-3">← Back to Cart</a>
+
+        </form>
+
+    </main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container py-4">
+        <div class="row g-4">
+
+            <!-- Customer Support -->
+            <div class="col-6 col-md-4">
+                <h3 class="footer-heading">CUSTOMER SUPPORT</h3>
+                <a href="#" class="footer-link">Contact Us</a>
+                <a href="#" class="footer-link">Store Locator</a>
+                <a href="#" class="footer-link">Shipping & Returns</a>
+            </div>
+
+            <!-- About Cougar -->
+            <div class="col-6 col-md-4">
+                <h3 class="footer-heading">ABOUT COUGAR</h3>
+                <a href="#" class="footer-link">About Us</a>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms & Conditions</a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="col-12 col-md-4">
+                <h3 class="footer-heading">FOLLOW US</h3>
+                <p class="footer-text">COUGAR Men's Collection</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 COUGAR. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript: cart.js must come first because checkout.js uses its functions -->
+<script src="cart.js"></script>
+<script src="checkout.js"></script>
+
+</body>
+</html>

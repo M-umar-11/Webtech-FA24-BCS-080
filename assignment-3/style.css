@@ -521,3 +521,68 @@ body {
         text-align: left;
     }
 }
+
+
+/* ===================================== */
+/*               Checkout page           */
+/* ===================================== */
+
+.checkout-page {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.checkout-form {
+    max-width: 600px;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+}
+
+/* Red border on an invalid field (class added by checkout.js) */
+.form-field .input-error {
+    border: 2px solid #c00;
+}
+
+.error-message {
+    display: block;
+    color: #c00;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.checkout-submit-btn {
+    display: block;
+    padding: 14px;
+    margin-top: 8px;
+}
+
+.checkout-form .back-to-shop {
+    display: inline-block;
+}
+
+.success-message {
+    max-width: 600px;
+    padding: 14px;
+    border: 1px solid #2e7d32;
+    background-color: #edf7ed;
+    color: #2e7d32;
+    font-weight: 600;
+}
