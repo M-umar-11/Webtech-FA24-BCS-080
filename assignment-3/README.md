@@ -1,41 +1,66 @@
-# Cougar Men E-Commerce Website
+# Cougar Men E-Commerce Website — Assignment 3
 
-## Project Overview
-This project is a static, responsive e-commerce website inspired by the Cougar Pakistan online store. It showcases a men's clothing and footwear collection with a homepage and a product detail page.
+**Making It Interactive: Cart, Validation, and Live Data**
+
+- **Student:** Muhammad Umar
+- **Roll Number:** FA24-BCS-080
+- **Course:** Web Technologies (CSC336)
 
 ## Reference Website
+Same reference site as Assignment 2.
+
 - **Website Name:** Cougar Pakistan
 - **Website URL:** https://cougar.com.pk/
+
+## Project Overview
+This assignment takes the static pages from Assignment 2 and makes them work using plain JavaScript (no framework). The design and layout from Assignment 2 are kept the same.
 
 ## Technologies Used
 - HTML5
 - CSS3
-- Bootstrap 5
+- Bootstrap 5.3.3 (CDN)
+- JavaScript (ES6+), no frameworks or libraries
 
 ## Features
-- Responsive navigation bar
-- Hero section with a shopping button
-- Product category sections
-- Product cards displaying images, names, and prices
-- Product detail page for the Classic T-Shirt
-- Quantity selector on the product detail page
-- Add to Cart buttons (visual only; no cart functionality)
-- Footer with customer support and company information
-- Responsive layout for desktop, tablet, and mobile screens
+1. **Working Add to Cart:** Every product's Add to Cart button adds the item to an in-memory cart array and updates the item count in the header. The cart is saved in `localStorage` so it stays the same across pages.
+2. **Cart page (`cart.html`):** Lists all cart items, lets the user change the quantity or remove an item, and shows the running total. Everything is rendered with JavaScript using `map`, `filter` and `reduce`.
+3. **Checkout form (`checkout.html`):** Name, email, phone and address are checked with regular expressions. Invalid fields show a clear error message and the order is not placed.
+4. **Products loaded from JSON:** Product data is stored in `products.json` and loaded with the Fetch API (`async`/`await`) when the homepage opens. The product grid is built from this data instead of hardcoded HTML.
 
 ## Project Structure
-- `index.html` — Homepage and product listings
-- `product.html` — Product detail page
-- `style.css` — Website styling
-- `Images/` — Website images
+| File | Purpose |
+|---|---|
+| `index.html` | Homepage; product grid is filled by JavaScript |
+| `product.html` | Classic T-Shirt detail page with quantity selector |
+| `cart.html` | Cart page |
+| `checkout.html` | Checkout form |
+| `products.json` | Product data (id, name, price, image, category) |
+| `cart.js` | Shared cart logic: load/save cart, add to cart, header count, price format (used on every page) |
+| `products.js` | Fetches `products.json` and renders the product cards on the homepage |
+| `product-page.js` | Add to Cart on the product detail page |
+| `cart-page.js` | Renders the cart, changes quantity, removes items, calculates the total |
+| `checkout.js` | Regular-expression validation for the checkout form |
+| `style.css` | Website styling (Assignment 2 styles + cart and checkout styles) |
+| `Images/` | Website images |
+
+## JavaScript Concepts Used
+- `let`, `const`, arrow functions, template literals, default parameters, spread operator
+- Array methods: `map`, `filter`, `reduce`, `find`, `forEach`, `every`
+- DOM manipulation: `getElementById`, `querySelectorAll`, `innerHTML`, `textContent`, `classList`, `hidden`
+- Events: `click`, `change`, `blur`, `submit`, event delegation, `preventDefault()`
+- Regular expressions with `test()`
+- Fetch API, Promises, `async`/`await`, `try...catch`
+- `localStorage` with `JSON.stringify()` and `JSON.parse()`
 
 ## How to Run
 1. Download or clone this repository.
-2. Open the `assignment-2` folder.
-3. Open `index.html` in a web browser.
+2. Open the `assignment-3` folder in VS Code.
+3. Right-click `index.html` and choose **Open with Live Server**.
+
+**Note:** The page must be opened through a local server (such as Live Server). If `index.html` is opened directly by double-clicking, the browser blocks `fetch()` from loading `products.json`, and the products will not appear.
 
 ## Note
-This is an academic front-end project. It does not include a backend, database, or functional shopping cart.
+This is an academic front-end project. There is no backend or database. Orders are not actually sent anywhere; a confirmation message is shown and the cart is cleared.
 
 ## Author
 Muhammad Umar
