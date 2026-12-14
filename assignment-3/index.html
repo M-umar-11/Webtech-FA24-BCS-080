@@ -49,9 +49,8 @@
 
                 </ul>
 
-                <!-- Cart -->
-                <a class="cart-link" href="#" aria-label="Shopping cart">
-                    🛒 BAG
+                <a class="cart-link" href="cart.html" aria-label="Shopping cart">
+                    🛒 BAG (<span id="cart-count">0</span>)
                 </a>
             </div>
 
@@ -176,7 +175,8 @@
     </div>
 </footer>
 
-<!-- JavaScript: loads products from products.json -->
+<!-- JavaScript: cart.js must come first because products.js uses its functions -->
+<script src="cart.js"></script>
 <script src="products.js"></script>
 
 </body>

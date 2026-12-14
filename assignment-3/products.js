@@ -1,9 +1,7 @@
 // products.js
 // Loads product data from products.json using the Fetch API
 // and creates the product cards on the homepage.
-
-// Converts a number like 1499 into "Rs. 1,499"
-const formatPrice = (price) => `Rs. ${price.toLocaleString("en-US")}`;
+// Needs cart.js to be loaded first (uses formatPrice and addToCart).
 
 // Builds the HTML for one product card
 function createProductCard(product) {
@@ -45,6 +43,20 @@ function renderProducts(products) {
     });
 }
 
+// Gives every "Add to Cart" button a click event
+function attachAddToCartEvents(products) {
+    const buttons = document.querySelectorAll(".add-cart-btn");
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const productId = Number(button.dataset.id);
+            const product = products.find((item) => item.id === productId);
+
+            addToCart(product, 1);
+        });
+    });
+}
+
 // Shows a message if products.json could not be loaded
 function showProductsError() {
     const grids = document.querySelectorAll("#tshirts-grid, #shirts-grid, #footwear-grid");
@@ -65,6 +77,7 @@ async function loadProducts() {
 
         const products = await response.json();
         renderProducts(products);
+        attachAddToCartEvents(products);
     } catch (error) {
         console.error("Could not load products:", error);
         showProductsError();
