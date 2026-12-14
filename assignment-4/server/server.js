@@ -7,6 +7,7 @@ const path = require("path");
 const express = require("express");
 const connectDB = require("./config/db");
 const logger = require("./middleware/logger");
+const productRoutes = require("./routes/products");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,6 +20,8 @@ app.use(express.json());  // reads JSON request bodies into req.body
 app.get("/api/health", (req, res) => {
     res.status(200).json({ status: "ok", message: "COUGAR API is running" });
 });
+
+app.use("/api/products", productRoutes);
 
 // Any other /api route that does not exist
 app.use("/api", (req, res) => {
