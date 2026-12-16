@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Classic T-Shirt | COUGAR</title>
+    <title>Product | COUGAR</title>
 
     <!-- Bootstrap CSS -->
     <link
@@ -43,37 +42,27 @@
     <!-- Product Detail Section -->
     <main class="container product-detail-section py-5">
 
-        <div class="row g-5 align-items-center">
+        <!-- Shown while loading, or if the product does not exist -->
+        <p class="text-center" id="product-message">Loading product...</p>
+
+        <!-- Filled by product-page.js using GET /api/products/:id -->
+        <div class="row g-5 align-items-center" id="product-detail" hidden>
 
             <!-- Product Image -->
             <div class="col-12 col-md-6">
-                <img
-                    src="Images/T-shirt.webp"
-                    class="detail-product-image"
-                    alt="Classic T-Shirt"
-                >
+                <img src="" class="detail-product-image" id="product-image" alt="">
             </div>
 
             <!-- Product Information -->
             <div class="col-12 col-md-6">
 
-                <p class="product-category-label">
-                    MEN / T-SHIRTS
-                </p>
+                <p class="product-category-label" id="product-category"></p>
 
-                <h1 class="detail-product-title">
-                    Classic T-Shirt
-                </h1>
+                <h1 class="detail-product-title" id="product-title"></h1>
 
-                <p class="detail-product-price">
-                    Rs. 1,499
-                </p>
+                <p class="detail-product-price" id="product-price"></p>
 
-                <p class="detail-product-description">
-                    A versatile everyday T-shirt with a clean,
-                    casual style. Pair it with jeans or trousers
-                    for a comfortable everyday look.
-                </p>
+                <p class="detail-product-description" id="product-description"></p>
 
                 <!-- Quantity Selector -->
                 <label for="quantity" class="quantity-label">
@@ -88,7 +77,8 @@
                     <option value="5">5</option>
                 </select>
 
-                <button type="button" class="add-cart-btn detail-cart-btn" data-id="1">
+                <!-- Add to Cart -->
+                <button type="button" class="add-cart-btn detail-cart-btn">
                     Add to Cart
                 </button>
 
@@ -100,7 +90,7 @@
         </div>
     </main>
 
-   <!-- Footer -->
+<!-- Footer -->
 <footer class="site-footer">
     <div class="container py-4">
         <div class="row g-4">

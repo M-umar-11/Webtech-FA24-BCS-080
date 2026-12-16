@@ -1,21 +1,16 @@
 // products.js
-// Loads product data from products.json using the Fetch API
+// Loads products from the backend API (GET /api/products)
 // and creates the product cards on the homepage.
 // Needs cart.js to be loaded first (uses formatPrice and addToCart).
 
 // Builds the HTML for one product card
 function createProductCard(product) {
-    const imageHtml = `<img src="${product.image}" class="product-image" alt="${product.name}">`;
-
-    // Only the Classic T-Shirt has a detail page (same as Assignment 2)
-    const imageWithLink = product.id === 1
-        ? `<a href="product.html">${imageHtml}</a>`
-        : imageHtml;
-
     return `
         <div class="col-6 col-md-4 col-lg-3">
             <article class="product-card">
-                ${imageWithLink}
+                <a href="product.html?id=${product.id}">
+                    <img src="${product.image}" class="product-image" alt="${product.name}">
+                </a>
                 <h3>${product.name}</h3>
                 <p>${formatPrice(product.price)}</p>
                 <button type="button" class="add-cart-btn" data-id="${product.id}">
@@ -57,7 +52,7 @@ function attachAddToCartEvents(products) {
     });
 }
 
-// Shows a message if products.json could not be loaded
+// Shows a message if the products could not be loaded
 function showProductsError() {
     const grids = document.querySelectorAll("#tshirts-grid, #shirts-grid, #footwear-grid");
 
@@ -66,10 +61,10 @@ function showProductsError() {
     });
 }
 
-// Fetches products.json when the page loads
+// Fetches all products from the API when the page loads
 async function loadProducts() {
     try {
-        const response = await fetch("products.json");
+        const response = await fetch("/api/products");
 
         if (!response.ok) {
             throw new Error(`Request failed with status ${response.status}`);
