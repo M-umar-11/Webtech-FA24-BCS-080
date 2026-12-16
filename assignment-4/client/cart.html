@@ -31,10 +31,12 @@
                     COUGAR
                 </a>
 
-                <a class="cart-link" href="cart.html" aria-label="Shopping cart">
-                    🛒 BAG (<span id="cart-count">0</span>)
-                </a>
-
+                <div class="header-actions">
+                    <span id="auth-links"></span>
+                    <a class="cart-link" href="cart.html" aria-label="Shopping cart">
+                        🛒 BAG (<span id="cart-count">0</span>)
+                    </a>
+                </div>
             </div>
         </nav>
     </header>
@@ -106,6 +108,7 @@
 </footer>
 
 <!-- JavaScript: cart.js must come first because cart-page.js uses its functions -->
+<script src="auth.js"></script>
 <script src="cart.js"></script>
 <script src="cart-page.js"></script>
 
