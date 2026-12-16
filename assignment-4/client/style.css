@@ -653,3 +653,8 @@ body {
     background-color: #fdecec;
     color: #c00;
 }
+
+.form-message a {
+    color: inherit;
+    text-decoration: underline;
+}

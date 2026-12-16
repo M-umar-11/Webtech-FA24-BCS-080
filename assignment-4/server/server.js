@@ -8,6 +8,8 @@ const express = require("express");
 const connectDB = require("./config/db");
 const logger = require("./middleware/logger");
 const productRoutes = require("./routes/products");
+const authRoutes = require("./routes/auth");
+const orderRoutes = require("./routes/orders");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,6 +24,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);   // protected by requireAuth inside the route
 
 // Any other /api route that does not exist
 app.use("/api", (req, res) => {
