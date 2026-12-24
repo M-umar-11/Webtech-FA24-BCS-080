@@ -27,21 +27,21 @@
 
         <div class="col-6 col-md-4">
             <!-- T-Shirts -->
-            <a href="#all-products" class="category-card">
+            <a href="/?category=tshirts#all-products" class="category-card">
                 <div class="category-image category-tshirts"></div>
                 <h3>T-SHIRTS</h3>
             </a>
         </div>
 
         <div class="col-6 col-md-4">
-            <a href="#all-products" class="category-card">
+            <a href="/?category=shirts#all-products" class="category-card">
                 <div class="category-image category-shirts"></div>
                 <h3>SHIRTS</h3>
             </a>
         </div>
 
         <div class="col-6 col-md-4">
-            <a href="#all-products" class="category-card">
+            <a href="/?category=footwear#all-products" class="category-card">
                 <div class="category-image category-shoes"></div>
                 <h3>FOOTWEAR</h3>
             </a>
@@ -57,11 +57,47 @@
 <section class="products-section container py-5" id="all-products">
     <h2 class="section-heading text-center">ALL PRODUCTS</h2>
 
-    <% if (products.length === 0) { %>
-        <!-- The collection is empty -->
+    <!-- Search form: a normal GET form, pre-filled with the current values -->
+    <form action="/#all-products" method="GET" class="shop-filter-form row g-3 mt-3">
+        <div class="col-12 col-md-5">
+            <label for="q" class="quantity-label">Search</label>
+            <input type="text" id="q" name="q" value="<%= q %>" class="filter-input" placeholder="Search products">
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label for="category" class="quantity-label">Category</label>
+            <select id="category" name="category" class="filter-input">
+                <option value="">All categories</option>
+                <% categories.forEach((cat) => { %>
+                    <option value="<%= cat %>" <%= cat === category ? "selected" : "" %>><%= cat.toUpperCase() %></option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <label for="sort" class="quantity-label">Sort by</label>
+            <select id="sort" name="sort" class="filter-input">
+                <option value="newest" <%= sort === "newest" ? "selected" : "" %>>Newest</option>
+                <option value="price_asc" <%= sort === "price_asc" ? "selected" : "" %>>Price: low to high</option>
+                <option value="price_desc" <%= sort === "price_desc" ? "selected" : "" %>>Price: high to low</option>
+            </select>
+        </div>
+
+        <div class="col-12 col-md-2 d-flex align-items-end">
+            <button type="submit" class="add-cart-btn">Search</button>
+        </div>
+    </form>
+
+    <% if (totalProducts === 0) { %>
+        <!-- The whole collection is empty -->
         <p class="empty-message text-center">No products available</p>
+    <% } else if (totalMatching === 0) { %>
+        <!-- There are products, but none match the search -->
+        <p class="empty-message text-center">No products match your search</p>
     <% } else { %>
-        <div class="row g-4 mt-3">
+        <p class="results-count">Showing <%= products.length %> of <%= totalMatching %> products</p>
+
+        <div class="row g-4 mt-1">
 
             <% products.forEach((product) => { %>
                 <div class="col-6 col-md-4 col-lg-3">
@@ -69,6 +105,14 @@
                         <a href="/products/<%= product._id %>">
                             <img src="<%= product.image %>" class="product-image" alt="<%= product.name %>">
                         </a>
+
+                        <!-- Stock labels -->
+                        <% if (product.stock === 0) { %>
+                            <span class="stock-label out-of-stock-label">Out of stock</span>
+                        <% } else if (product.stock < lowStockLimit) { %>
+                            <span class="stock-label low-stock-label">Low stock</span>
+                        <% } %>
+
                         <h3>
                             <a href="/products/<%= product._id %>" class="product-name-link"><%= product.name %></a>
                         </h3>
@@ -79,6 +123,29 @@
             <% }) %>
 
         </div>
+
+        <!-- Pagination: Previous, page numbers, Next (the URLs are built in routes/shop.js) -->
+        <nav class="shop-pagination" aria-label="Product pages">
+            <% if (prevUrl) { %>
+                <a href="<%= prevUrl %>" class="page-link-box">Previous</a>
+            <% } else { %>
+                <span class="page-link-box disabled">Previous</span>
+            <% } %>
+
+            <% pages.forEach((p) => { %>
+                <% if (p.current) { %>
+                    <span class="page-link-box current" aria-current="page"><%= p.number %></span>
+                <% } else { %>
+                    <a href="<%= p.url %>" class="page-link-box"><%= p.number %></a>
+                <% } %>
+            <% }) %>
+
+            <% if (nextUrl) { %>
+                <a href="<%= nextUrl %>" class="page-link-box">Next</a>
+            <% } else { %>
+                <span class="page-link-box disabled">Next</span>
+            <% } %>
+        </nav>
     <% } %>
 </section>
 

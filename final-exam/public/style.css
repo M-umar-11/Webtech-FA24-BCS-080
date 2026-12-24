@@ -449,3 +449,83 @@ body {
 .error-page {
     min-height: 320px;
 }
+
+/* Search / filter form above the grid */
+.filter-input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    background-color: white;
+    font-size: 14px;
+}
+
+.shop-filter-form .add-cart-btn {
+    padding: 11px 8px;
+}
+
+/* "Showing X of Y products" */
+.results-count {
+    font-size: 13px;
+    color: #666;
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+/* "Low stock" and "Out of stock" labels on the cards */
+.stock-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.low-stock-label {
+    background-color: #e08a00;
+}
+
+.out-of-stock-label {
+    background-color: #c62828;
+}
+
+/* Pagination under the grid */
+.shop-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.page-link-box {
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.page-link-box:hover {
+    background-color: #111;
+    color: white;
+}
+
+.page-link-box.current {
+    background-color: #111;
+    color: white;
+    font-weight: 600;
+}
+
+.page-link-box.disabled {
+    border-color: #ccc;
+    color: #aaa;
+}
+
+.page-link-box.disabled:hover {
+    background-color: transparent;
+    color: #aaa;
+}
