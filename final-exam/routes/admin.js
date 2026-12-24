@@ -175,14 +175,19 @@ router.post("/products/:id", async (req, res, next) => {
         req.flash("success", "Product updated");
         res.redirect("/admin/products");
     } catch (error) {
-        if (error.name === "ValidationError") {
+        // Updates throw a CastError (not a ValidationError) for "abc" in a number field
+        if (error.name === "ValidationError" || error.name === "CastError") {
+            const errors = error.name === "CastError"
+                ? [`${error.path} must be a number`]
+                : getErrorMessages(error);
+
             return res.status(422).render("admin/form", {
                 title: "Edit Product | COUGAR",
                 heading: "Edit Product",
                 action: `/admin/products/${id}`,
                 product: formData,
                 categories: CATEGORIES,
-                errors: getErrorMessages(error)
+                errors: errors
             });
         }
         next(error);
