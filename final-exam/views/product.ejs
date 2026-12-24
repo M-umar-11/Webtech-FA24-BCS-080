@@ -1,0 +1,64 @@
+<%- include("partials/header") %>
+
+    <!-- Product Detail Section -->
+    <main class="container product-detail-section py-5">
+
+        <div class="row g-5 align-items-center">
+
+            <!-- Product Image -->
+            <div class="col-12 col-md-6">
+                <img
+                    src="/Images/T-shirt.webp"
+                    class="detail-product-image"
+                    alt="Classic T-Shirt"
+                >
+            </div>
+
+            <!-- Product Information -->
+            <div class="col-12 col-md-6">
+
+                <p class="product-category-label">
+                    MEN / T-SHIRTS
+                </p>
+
+                <h1 class="detail-product-title">
+                    Classic T-Shirt
+                </h1>
+
+                <p class="detail-product-price">
+                    Rs. 1,499
+                </p>
+
+                <p class="detail-product-description">
+                    A versatile everyday T-shirt with a clean,
+                    casual style. Pair it with jeans or trousers
+                    for a comfortable everyday look.
+                </p>
+
+                <!-- Quantity Selector -->
+                <label for="quantity" class="quantity-label">
+                    Quantity
+                </label>
+
+                <select id="quantity" class="quantity-select">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+
+                <!-- Add to Cart -->
+                <button type="button" class="add-cart-btn detail-cart-btn">
+                    Add to Cart
+                </button>
+
+                <a href="/" class="back-to-shop">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+        </div>
+    </main>
+
+<%- include("partials/footer") %>
