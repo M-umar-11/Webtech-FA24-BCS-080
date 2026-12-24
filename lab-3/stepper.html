@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 1 - Quantity Stepper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Quantity Stepper</h1>
+    <p>Use the buttons to change the quantity. It cannot go below 1.</p>
+
+    <div class="stepper">
+      <button type="button" id="minusBtn" aria-label="Decrease quantity">&minus;</button>
+      <span id="quantity" aria-live="polite">1</span>
+      <button type="button" id="plusBtn" aria-label="Increase quantity">+</button>
+    </div>
+  </main>
+
+  <script src="stepper.js"></script>
+</body>
+</html>

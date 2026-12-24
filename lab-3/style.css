@@ -1,0 +1,63 @@
+/* Shared styling for the three Lab 3 drills */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 48px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1b1b1b;
+  background: #f4f5f7;
+}
+
+.card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #dcdfe4;
+  border-radius: 10px;
+}
+
+h1 { margin: 0 0 6px; font-size: 22px; }
+p  { margin: 0 0 20px; color: #555; line-height: 1.5; }
+label { display: block; margin-bottom: 6px; font-weight: bold; }
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 16px;
+  border: 2px solid #b9bfc8;
+  border-radius: 6px;
+}
+
+input:focus, button:focus-visible { outline: 3px solid #a9c1ff; }
+
+/* Drill 1: stepper */
+.stepper { display: flex; align-items: center; gap: 18px; }
+
+.stepper button {
+  width: 46px;
+  height: 46px;
+  font-size: 24px;
+  color: #fff;
+  background: #1428a0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.stepper button:disabled { background: #b9bfc8; cursor: not-allowed; }
+#quantity { min-width: 48px; font-size: 26px; font-weight: bold; text-align: center; }
+
+/* Drill 2: search */
+#count { margin: 14px 0 8px; font-size: 14px; }
+#productList { margin: 0; padding: 0; list-style: none; }
+#productList li { padding: 10px 4px; border-top: 1px solid #e6e8ec; }
+mark { background: #ffe58a; }
+
+/* Drill 3: email */
+#message { min-height: 24px; margin: 10px 0 0; font-weight: bold; }
+input.valid   { border-color: #1a7f37; }
+input.invalid { border-color: #c62828; }
+#message.valid   { color: #1a7f37; }
+#message.invalid { color: #c62828; }

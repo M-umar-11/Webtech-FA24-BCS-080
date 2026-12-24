@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 3 - Email Validation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Email Validation</h1>
+    <p>The address is checked on every keystroke.</p>
+
+    <label for="emailInput">Email address</label>
+    <input type="text" id="emailInput" inputmode="email" placeholder="name@example.com"
+           autocomplete="off" aria-describedby="message">
+
+    <p id="message" aria-live="polite"></p>
+  </main>
+
+  <script src="email.js"></script>
+</body>
+</html>
