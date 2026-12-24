@@ -5,6 +5,7 @@ require("dotenv").config();   // loads the values from .env into process.env
 
 const path = require("path");
 const express = require("express");
+const connectDB = require("./config/db");
 const shopRoutes = require("./routes/shop");
 
 const app = express();
@@ -20,7 +21,10 @@ app.use(express.static(path.join(__dirname, "public")));
 // ----- Routes -----
 app.use("/", shopRoutes);
 
-// ----- Start the server -----
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+// ----- Start the server (only after the database is connected) -----
+// connectDB prints "Connected to MongoDB", or prints the error and stops the process
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
 });

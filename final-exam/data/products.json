@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Classic T-Shirt",
+        "price": 1499,
+        "image": "/Images/T-shirt.webp",
+        "category": "tshirts",
+        "description": "A versatile everyday T-shirt with a clean, casual style. Pair it with jeans or trousers for a comfortable everyday look.",
+        "stock": 15
+    },
+    {
+        "name": "Polo T-Shirt",
+        "price": 1799,
+        "image": "/Images/T-shirt1.webp",
+        "category": "tshirts",
+        "description": "A relaxed T-shirt with a smart look that works for college, outings and weekends.",
+        "stock": 2
+    },
+    {
+        "name": "Printed T-Shirt",
+        "price": 1599,
+        "image": "/Images/T-shirt2.webp",
+        "category": "tshirts",
+        "description": "A soft cotton T-shirt with a small front print for an easy casual style.",
+        "stock": 12
+    },
+    {
+        "name": "Casual Shirt",
+        "price": 2499,
+        "image": "/Images/Shirt2.webp",
+        "category": "shirts",
+        "description": "A short-sleeve casual shirt that keeps you cool and looks neat for everyday wear.",
+        "stock": 18
+    },
+    {
+        "name": "Formal Shirt",
+        "price": 2799,
+        "image": "/Images/Shirt1.webp",
+        "category": "shirts",
+        "description": "A clean full-sleeve shirt for office, presentations and formal occasions.",
+        "stock": 3
+    },
+    {
+        "name": "Blue Shirt",
+        "price": 2999,
+        "image": "/Images/Shirt.webp",
+        "category": "shirts",
+        "description": "A washed blue denim-style shirt that can be worn alone or as a light layer.",
+        "stock": 0
+    },
+    {
+        "name": "Casual Sneakers",
+        "price": 4499,
+        "image": "/Images/Sneaker.webp",
+        "category": "footwear",
+        "description": "Lightweight white sneakers with a gum sole, made for all-day comfort.",
+        "stock": 20
+    },
+    {
+        "name": "Low Top Sneakers",
+        "price": 4999,
+        "image": "/Images/Sneaker1.webp",
+        "category": "footwear",
+        "description": "Low top sneakers in a neutral shade that match both casual and smart outfits.",
+        "stock": 10
+    }
+]
