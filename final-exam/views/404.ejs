@@ -1,0 +1,16 @@
+<%- include("partials/header") %>
+
+    <!-- 404 page: "Product not found" or "Page not found" (message comes from the route) -->
+    <main class="container error-page text-center py-5">
+        <p class="product-category-label">ERROR 404</p>
+
+        <h1 class="section-heading"><%= message %></h1>
+
+        <p class="detail-product-description">
+            Sorry, we could not find what you were looking for.
+        </p>
+
+        <a href="/" class="btn shop-btn">BACK TO SHOP</a>
+    </main>
+
+<%- include("partials/footer") %>

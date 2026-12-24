@@ -1,6 +1,6 @@
 <%- include("partials/header") %>
 
-    <!-- Product Detail Section -->
+    <!-- Product Detail Section (data comes from the database) -->
     <main class="container product-detail-section py-5">
 
         <div class="row g-5 align-items-center">
@@ -8,9 +8,9 @@
             <!-- Product Image -->
             <div class="col-12 col-md-6">
                 <img
-                    src="/Images/T-shirt.webp"
+                    src="<%= product.image %>"
                     class="detail-product-image"
-                    alt="Classic T-Shirt"
+                    alt="<%= product.name %>"
                 >
             </div>
 
@@ -18,21 +18,26 @@
             <div class="col-12 col-md-6">
 
                 <p class="product-category-label">
-                    MEN / T-SHIRTS
+                    MEN / <%= product.category.toUpperCase() %>
                 </p>
 
                 <h1 class="detail-product-title">
-                    Classic T-Shirt
+                    <%= product.name %>
                 </h1>
 
                 <p class="detail-product-price">
-                    Rs. 1,499
+                    Rs. <%= product.price.toFixed(2) %>
                 </p>
 
+                <!-- Stock status -->
+                <% if (product.stock > 0) { %>
+                    <p class="stock-status in-stock">In stock</p>
+                <% } else { %>
+                    <p class="stock-status out-of-stock">Out of stock</p>
+                <% } %>
+
                 <p class="detail-product-description">
-                    A versatile everyday T-shirt with a clean,
-                    casual style. Pair it with jeans or trousers
-                    for a comfortable everyday look.
+                    <%= product.description %>
                 </p>
 
                 <!-- Quantity Selector -->
@@ -48,8 +53,8 @@
                     <option value="5">5</option>
                 </select>
 
-                <!-- Add to Cart -->
-                <button type="button" class="add-cart-btn detail-cart-btn">
+                <!-- Add to Cart (disabled when nothing is left) -->
+                <button type="button" class="add-cart-btn detail-cart-btn" <%= product.stock === 0 ? "disabled" : "" %>>
                     Add to Cart
                 </button>
 

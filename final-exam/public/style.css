@@ -404,3 +404,48 @@ body {
 .footer-bottom p {
     margin-bottom: 0;
 }
+
+/* ===== Lab final additions ===== */
+
+/* Product name link on the cards (looks like the old plain name) */
+.product-name-link {
+    color: #222;
+    text-decoration: none;
+}
+
+.product-name-link:hover {
+    color: #777;
+}
+
+/* "No products available" / "No products match your search" */
+.empty-message {
+    color: #555;
+    font-size: 16px;
+    margin-top: 30px;
+}
+
+/* Stock status on the product page */
+.stock-status {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.in-stock {
+    color: #2e7d32;
+}
+
+.out-of-stock {
+    color: #c62828;
+}
+
+.add-cart-btn:disabled {
+    background-color: #999;
+    border-color: #999;
+    color: white;
+}
+
+/* 404 and 500 pages */
+.error-page {
+    min-height: 320px;
+}

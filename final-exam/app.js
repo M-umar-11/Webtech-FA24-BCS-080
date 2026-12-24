@@ -21,6 +21,18 @@ app.use(express.static(path.join(__dirname, "public")));
 // ----- Routes -----
 app.use("/", shopRoutes);
 
+// ----- 404: no route above matched this URL -----
+app.use((req, res) => {
+    res.status(404).render("404", { title: "Page not found", message: "Page not found" });
+});
+
+// ----- 500: error-handling middleware (4 parameters), registered LAST -----
+// Any route that calls next(error) ends up here.
+app.use((err, req, res, next) => {
+    console.error("Server error:", err);   // full details only in the server terminal
+    res.status(500).render("500", { title: "Something went wrong" });
+});
+
 // ----- Start the server (only after the database is connected) -----
 // connectDB prints "Connected to MongoDB", or prints the error and stops the process
 connectDB().then(() => {
