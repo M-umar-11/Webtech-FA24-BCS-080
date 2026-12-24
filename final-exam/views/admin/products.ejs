@@ -3,11 +3,18 @@
     <!-- Admin product list -->
     <main class="container admin-section py-5">
         <p class="product-category-label">COUGAR ADMIN</p>
-        <h1 class="section-heading">PRODUCTS</h1>
 
-        <%- include("../partials/messages") %>
+        <div class="admin-title-row">
+            <h1 class="section-heading mb-0">PRODUCTS</h1>
+            <a href="/admin/products/new" class="btn shop-btn mt-0">+ ADD NEW PRODUCT</a>
+        </div>
 
-        <div class="table-responsive mt-4">
+        <!-- "Product created" / "Product updated" / "Product deleted" -->
+        <div class="mt-4">
+            <%- include("../partials/messages") %>
+        </div>
+
+        <div class="table-responsive">
             <table class="table admin-table align-middle">
                 <thead>
                     <tr>
@@ -15,20 +22,35 @@
                         <th>Category</th>
                         <th>Price</th>
                         <th>Stock</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <% products.forEach((product) => { %>
                         <tr>
-                            <td><%= product.name %></td>
+                            <td>
+                                <a href="/products/<%= product._id %>" class="product-name-link"><%= product.name %></a>
+                            </td>
                             <td><%= product.category %></td>
                             <td>Rs. <%= product.price.toFixed(2) %></td>
                             <td><%= product.stock %></td>
+                            <td class="admin-actions">
+                                <a href="/admin/products/<%= product._id %>/edit" class="admin-btn">Edit</a>
+
+                                <!-- Delete must be a POST, so it is a small form with one button -->
+                                <form action="/admin/products/<%= product._id %>/delete" method="POST">
+                                    <button type="submit" class="admin-btn admin-btn-delete">Delete</button>
+                                </form>
+                            </td>
                         </tr>
                     <% }) %>
                 </tbody>
             </table>
         </div>
+
+        <% if (products.length === 0) { %>
+            <p class="empty-message text-center">No products available</p>
+        <% } %>
     </main>
 
 <%- include("../partials/footer") %>

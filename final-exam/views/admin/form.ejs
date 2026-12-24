@@ -1,0 +1,64 @@
+<%- include("../partials/header") %>
+
+    <!-- One form for both "Add New Product" and "Edit Product".
+         The route sends: heading, action (where the form posts to),
+         product (the values to fill in) and errors (list of messages). -->
+    <main class="container admin-section py-5">
+        <div class="admin-form-box">
+            <p class="product-category-label">COUGAR ADMIN</p>
+            <h1 class="detail-product-title"><%= heading %></h1>
+
+            <!-- Validation errors (status 422) -->
+            <% if (errors.length > 0) { %>
+                <div class="alert-box alert-error">
+                    <p class="mb-1"><strong>Please fix the following:</strong></p>
+                    <ul class="mb-0">
+                        <% errors.forEach((message) => { %>
+                            <li><%= message %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <form action="<%= action %>" method="POST">
+                <label for="name" class="quantity-label">Name</label>
+                <input type="text" id="name" name="name" class="filter-input mb-3"
+                       value="<%= product.name ?? '' %>">
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label for="price" class="quantity-label">Price (Rs.)</label>
+                        <input type="text" id="price" name="price" class="filter-input mb-3"
+                               value="<%= product.price ?? '' %>">
+                    </div>
+                    <div class="col-6">
+                        <label for="stock" class="quantity-label">Stock</label>
+                        <input type="text" id="stock" name="stock" class="filter-input mb-3"
+                               value="<%= product.stock ?? '' %>" placeholder="10">
+                    </div>
+                </div>
+
+                <label for="category" class="quantity-label">Category</label>
+                <select id="category" name="category" class="filter-input mb-3">
+                    <option value="">Choose a category</option>
+                    <% categories.forEach((cat) => { %>
+                        <option value="<%= cat %>" <%= cat === product.category ? "selected" : "" %>><%= cat.toUpperCase() %></option>
+                    <% }) %>
+                </select>
+
+                <label for="image" class="quantity-label">Image path</label>
+                <input type="text" id="image" name="image" class="filter-input mb-3"
+                       value="<%= product.image ?? '' %>" placeholder="/Images/T-shirt.webp">
+
+                <label for="description" class="quantity-label">Description</label>
+                <textarea id="description" name="description" rows="4"
+                          class="filter-input mb-4"><%= product.description ?? '' %></textarea>
+
+                <button type="submit" class="add-cart-btn">Save Product</button>
+            </form>
+
+            <a href="/admin/products" class="back-to-shop mt-3">← Back to products</a>
+        </div>
+    </main>
+
+<%- include("../partials/footer") %>
