@@ -1,0 +1,8 @@
+<!-- Flash messages (set with req.flash, shown once on the next page) -->
+<% successMessages.forEach((text) => { %>
+    <p class="alert-box alert-success"><%= text %></p>
+<% }) %>
+
+<% errorMessages.forEach((text) => { %>
+    <p class="alert-box alert-error"><%= text %></p>
+<% }) %>

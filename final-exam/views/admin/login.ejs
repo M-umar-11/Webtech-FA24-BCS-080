@@ -1,0 +1,28 @@
+<%- include("../partials/header") %>
+
+    <!-- Admin login form -->
+    <main class="container admin-section py-5">
+        <div class="admin-login-box">
+            <p class="product-category-label">COUGAR ADMIN</p>
+            <h1 class="detail-product-title">Admin Login</h1>
+
+            <!-- Flash messages, e.g. "Please log in first" -->
+            <%- include("../partials/messages") %>
+
+            <!-- Error from a wrong password (only set by POST /admin/login) -->
+            <% if (locals.error) { %>
+                <p class="alert-box alert-error"><%= error %></p>
+            <% } %>
+
+            <form action="/admin/login" method="POST">
+                <label for="password" class="quantity-label">Password</label>
+                <input type="password" id="password" name="password" class="filter-input mb-4" required>
+
+                <button type="submit" class="add-cart-btn">Log In</button>
+            </form>
+
+            <a href="/" class="back-to-shop mt-3">← Back to shop</a>
+        </div>
+    </main>
+
+<%- include("../partials/footer") %>

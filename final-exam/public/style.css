@@ -529,3 +529,52 @@ body {
     background-color: transparent;
     color: #aaa;
 }
+
+/* Logout button in the header (admin pages only) */
+.logout-form {
+    margin: 0 0 0 18px;
+}
+
+.logout-btn {
+    border: 1px solid #111;
+    background-color: #111;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+.logout-btn:hover {
+    background-color: white;
+    color: #111;
+}
+
+/* Admin pages */
+.admin-section {
+    min-height: 420px;
+}
+
+.admin-login-box {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* Flash and error messages */
+.alert-box {
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background-color: #edf7ee;
+    border-color: #2e7d32;
+    color: #1b5e20;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    border-color: #c62828;
+    color: #8e1c1c;
+}

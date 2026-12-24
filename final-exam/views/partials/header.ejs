@@ -54,6 +54,14 @@
                 <a class="cart-link" href="#" aria-label="Shopping cart">
                     🛒 BAG
                 </a>
+
+                <%# Logout button: only on /admin pages and only while the admin is logged in
+                    (isAdmin and isAdminPage are set in app.js with res.locals) %>
+                <% if (locals.isAdmin && locals.isAdminPage) { %>
+                    <form action="/admin/logout" method="POST" class="logout-form">
+                        <button type="submit" class="logout-btn">LOGOUT</button>
+                    </form>
+                <% } %>
             </div>
 
         </div>

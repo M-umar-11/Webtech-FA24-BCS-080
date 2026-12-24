@@ -5,8 +5,11 @@ require("dotenv").config();   // loads the values from .env into process.env
 
 const path = require("path");
 const express = require("express");
+const session = require("express-session");
+const flash = require("connect-flash");
 const connectDB = require("./config/db");
 const shopRoutes = require("./routes/shop");
+const adminRoutes = require("./routes/admin");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,8 +21,35 @@ app.set("views", path.join(__dirname, "views"));
 // ----- Static files: style.css and Images/ from the public/ folder -----
 app.use(express.static(path.join(__dirname, "public")));
 
+// ----- Read HTML form data (POST bodies) into req.body -----
+app.use(express.urlencoded({ extended: false }));
+
+// ----- Sessions: the server remembers each visitor with a cookie -----
+app.use(session({
+    secret: process.env.SESSION_SECRET,   // signs the session cookie
+    resave: false,                        // do not save the session if nothing changed
+    saveUninitialized: false,             // no cookie until something is stored
+    cookie: {
+        httpOnly: true,                   // JavaScript in the browser cannot read the cookie
+        maxAge: 1000 * 60 * 60 * 2        // 2 hours
+    }
+}));
+
+// ----- Flash messages (needs the session, so it comes after it) -----
+app.use(flash());
+
+// ----- Values that every EJS view can use -----
+app.use((req, res, next) => {
+    res.locals.isAdmin = req.session.isAdmin === true;
+    res.locals.isAdminPage = req.path.startsWith("/admin");
+    res.locals.successMessages = req.flash("success");   // reading a flash also removes it
+    res.locals.errorMessages = req.flash("error");
+    next();
+});
+
 // ----- Routes -----
 app.use("/", shopRoutes);
+app.use("/admin", adminRoutes);
 
 // ----- 404: no route above matched this URL -----
 app.use((req, res) => {
