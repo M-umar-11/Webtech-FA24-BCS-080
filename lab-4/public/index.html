@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4 - Products</title>
+  <style>
+    body { max-width: 620px; margin: 40px auto; padding: 0 16px; font-family: Arial, Helvetica, sans-serif; color: #1f2933; }
+    h1 { margin-bottom: 4px; font-size: 26px; }
+    #status { color: #52606d; }
+    #status.error { color: #b42318; font-weight: bold; }
+    ul { padding: 0; list-style: none; }
+    li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #d9dee4; }
+    small { display: block; margin-top: 3px; color: #52606d; }
+    .price { font-weight: bold; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status" aria-live="polite">Loading products...</p>
+  <ul id="productList"></ul>
+
+  <script>
+    const statusText = document.getElementById("status");
+    const productList = document.getElementById("productList");
+
+    // Build one list item for a product
+    function createItem(product) {
+      const li = document.createElement("li");
+
+      const name = document.createElement("div");
+      name.textContent = product.name;
+
+      const category = document.createElement("small");
+      category.textContent = product.category;
+      name.appendChild(category);
+
+      const price = document.createElement("span");
+      price.className = "price";
+      price.textContent = "Rs. " + product.price.toLocaleString("en-US");
+
+      li.append(name, price);
+      return li;
+    }
+
+    async function loadProducts() {
+      try {
+        const response = await fetch("/api/products");
+
+        // fetch does not throw on 404 or 500, so check the status ourselves
+        if (!response.ok) {
+          throw new Error("Server returned status " + response.status);
+        }
+
+        const products = await response.json();
+
+        products.forEach(function (product) {
+          productList.appendChild(createItem(product));
+        });
+        statusText.textContent = products.length + " products loaded from the API";
+      } catch (error) {
+        console.error(error);
+        statusText.textContent = "Could not load products. Is the server running?";
+        statusText.className = "error";
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
